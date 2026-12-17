@@ -1,232 +1,186 @@
-% This is the ADASS_template.tex LaTeX file, 24 Oct 2025.
-% It is based on the ASP general author template file, but modified to reflect the specific
-% requirements of the ADASS proceedings.
-
-% This is the aspauthor.tex LaTeX file
-% Copyright 2021, Astronomical Society of the Pacific Conference Series
-% Revision:  29 November 2021
-
-% To compile, at the command line positioned at this folder, type:
-% pdflatex ADASS_template
-% pdflatex ADASS_template
-% This will create a file called ADASS_template.pdf
-
 \documentclass[11pt,twoside]{article}
 
-% Do NOT use ANY packages other than asp2023. 
+% Do NOT use ANY packages other than asp2023.
 \usepackage{asp2023}
 
 \aspSuppressVolSlug
 \resetcounters
 
-% References must all use BibTeX entries in a .bibfile.
-% References must be cited in the text using \citet{} or \citep{}.
-% Do not use \cite{}.
-% See ManuscriptInstructions.pdf for more details
 \bibliographystyle{asp2021}
 
-% The ``markboth'' line sets up the running heads for the paper.
-% 1 author: "Surname"
-% 2 authors: "Surname1 and Surname2"
-% 3 authors: "Surname1, Surname2, and Surname3"
-% >3 authors: "Surname1 et al."
-% Replace ``Short Title'' with the actual paper title, shortened if necessary.
-% Use mixed case type for the shortened title
-% Ensure shortened title does not cause an overfull hbox LaTeX error
-% See ASPmanual2010.pdf 2.1.4  and ManuscriptInstructions.pdf for more details
-\markboth{Author1, Author2, and Author3}{Short Title}
+\markboth{Cruz}{Teaching the Machines Our Tools}
 
 \begin{document}
 
-\title{ADASS Author Template with Long Title}
+\title{Teaching the Machines Our Tools: Why We Need to Be Building ``Skills'', Not Just Writing Docs}
 
-% Note the position of the comma between the author name and the 
-% affiliation number.
-% Authors surnames should come after first names or initials, eg John Smith, or J. Smith.
-% Author names should be separated by commas.
-% The final author should be preceded by "and".
-% Affiliations should not be repeated across multiple \affil commands. If several
-% authors share an affiliation this should be in a single \affil which can then
-% be referenced for several author names. If only one affiliation, no footnotes are needed.
-% See ManuscriptInstructions.pdf and ASP's manual2010.pdf 3.1.4 for more details
-\author{Sample~Author1,$^1$ Sample~Author2,$^2$ and Sample~Author3$^2$}
-\affil{$^1$Institution Name, Institution City, State/Province, Country; \email{AuthorEmail@email.edu}}
-\affil{$^2$Institution Name, Institution City, State/Province, Country}
+\author{Kelle~Cruz$^{1,2}$}
+\affil{$^1$Department of Physics and Astronomy, Hunter College, City University of New York, New York, NY, USA; \email{EMAIL@example.edu}}
+\affil{$^2$Department of Astrophysics, American Museum of Natural History, New York, NY, USA}
 
-% This section is for ADS Processing.  There must be one line per author. paperauthor has 9 arguments.
-\paperauthor{Sample~Author1}{Author1Email@email.edu}{ORCID_Or_Blank}{Author1 Institution}{Author1 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author2}{Author2Email@email.edu}{ORCID_Or_Blank}{Author2 Institution}{Author2 Department}{City}{State/Province}{Postal Code}{Country}
-\paperauthor{Sample~Author3}{Author3Email@email.edu}{ORCID_Or_Blank}{Author3 Institution}{Author3 Department}{City}{State/Province}{Postal Code}{Country}
+% TODO: fill in email, ORCID, department and postal code
+\paperauthor{Kelle~Cruz}{EMAIL@example.edu}{ORCID_Or_Blank}{Hunter College, City University of New York}{Department of Physics and Astronomy}{New York}{NY}{10065}{USA}
 
-% There should be one \aindex line (commented out) for each author. These are used to
-% build up the author index for the Proceedings. The surname must come first, followed by
-% initials. Note the use of ~ before each initial to control spacing.
-% The \author entries (see above) have surname last. These \aindex entries have
-% surname first.
-% The Aindex.py command willl create them for you after you have constructed the \author
-% The first entry should be the first author, for bold-facing the author index page-reference
-
-%\aindex{FistAuthor1,~S.~A.}
-%\aindex{Author2,~S.~B.}
-%\aindex{Author3,~S.}
-
+%\aindex{Cruz,~K.}
 
 \begin{abstract}
-This is the ADASS 2025 author template file.  This is based on the
-Astronomical Society of the Pacific (ASP) 2021 template, but has been
-modified to reflect the specific ADASS requirements.
+Astronomers are already using AI assistants to run the software and services
+our community builds, and the competence of those assistants with any given
+tool is largely an accident of their training data. I argue that we should
+teach them deliberately, by writing ``Skills'': folders of structured
+markdown instructions that an assistant loads only when relevant, and that
+encode the procedures, conventions, and guardrails known to the people who
+support a tool. I describe what a Skill is, how Skills differ from and
+complement Model Context Protocol (MCP) servers, and an example from the
+AstroDB Toolkit, where a set of Skills reduced the time needed to build a
+collaborative database from months to hours. I propose that writing a Skill
+become a standard part of releasing astronomical software, alongside
+documentation, tests, and tutorials, and point to community resources for
+building and sharing them. I close with a brief update on the Astropy Project.
 \end{abstract}
 
-% These lines show examples of subject index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the Subject Index at the end of the Proceedings volume.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ssindex{FOOBAR!conference!ADASS 2019}
-%\ssindex{FOOBAR!organisations!ASP}
+\section{Introduction}
 
-% These lines show examples of ASCL index entries. At this stage these have to commented
-% out, and need to be on separate lines. Eventually, they will be automatically uncommented
-% and used to generate entries in the ASCL Index at the end of the Proceedings volume.
-% The ascl.py command will scan your paper on possible code names.
-% Don't leave these in! - replace them with ones relevant to your paper.
-%\ooindex{FOOBAR, ascl:1101.010}
+Whether or not we think they should, astronomers are using large language
+model (LLM) assistants to write code against, and to drive, the tools and
+services we build. How well an assistant uses a particular package is
+currently accidental: it depends on what happened to be in its training
+data, which may be incomplete or out of date. The result is often an answer
+that is plausible but unchecked.
 
+This is also an opportunity. It has always been hard to get astronomers to
+do a little more work to follow best practices; it is easy to tell a machine
+to do things the better way and to take the extra steps that make a result
+reproducible and open. Skills give us a mechanism for getting astronomers to
+do the things we have been recommending for years: AI assistants plus Skills
+equals better science with less support work.
 
-\section{The Template}
-To fill in this template, make sure that you read and follow the ASPCS Instructions for Authors and Editors available for download online. Further hints and tips for including graphics, tables, citations, and other formatting helps are available there. With this template, you should have received a copy of the specific ADASS manuscript instructions, and you should also read these.
+\section{What Is a Skill?}
 
-\subsection{The Author Checklist}
-The following checklist should be followed when writing a submission to a conference proceedings to be published by the ASP for ADASS. The references are to sections in the ADASS manuscript instructions.\footnote{Most URLs should be in a footnote like this one.  In this case, you can download the online material from \url{http://www.adass.org}.} 
+A Skill is a folder whose name is the Skill's name, containing a markdown
+file called \texttt{SKILL.md}. The file begins with a short header giving the
+name and a description; the description determines when the assistant loads
+the Skill. The body is a procedure readable by both people and machines,
+including the points at which the assistant must stop and ask the human.
+Skills are an open format: the same folder can be used by Claude, by
+ChatGPT-style tools, and by other agents. A minimal example:
+
+\begin{verbatim}
+parse-table/SKILL.md
+---
+name: parse-table
+description: Summarize table columns, descriptions,
+  units, and types.
+---
+## Steps
+1. Read the input table (astropy first)
+2. List every column: description, unit, type
+3. If a unit is ambiguous, ask the user
+4. Save the summary for the next Skill
+\end{verbatim}
+
+Skills let us share expert know-how, steer users away from known pitfalls,
+increase reproducibility, and automate multi-step tasks.
+
+\section{An Example: The AstroDB Toolkit}
+
+The AstroDB Toolkit converts data tables into a collaborative database,
+versioned as JSON files on GitHub, replacing the large shared spreadsheet
+many groups rely on. Adopters still had to learn the schema and conventions
+from the documentation. We therefore wrote \texttt{astrodb-bot}\footnote{\url{https://github.com/astrodbtoolkit/astrodb-bot}},
+a collection of eleven Skills that carry out the work interactively and ask
+the user at each decision point. The Skills changed how people adopt the
+toolkit: the time to build a database fell from months to hours. The
+Skills work in any agent that reads the Agent Skills format.
+
+\section{Skills and MCP Servers}
+
+Skills are often confused with Model Context Protocol (MCP) servers, but they
+play complementary roles. An MCP server tells an assistant \emph{how to reach
+something}: it is a running program that exposes tools and data, for example
+to query archives or run calculations, and it needs hosting or a local
+install. A Skill tells an assistant \emph{how to do something}: it is a
+folder of instructions holding procedures, conventions, and guardrails,
+written by the people who support the tool, and it says when to stop and ask.
+A Skill can call an MCP server; an MCP server without a Skill leaves the
+assistant guessing at conventions and pitfalls.
+
+Two examples of capable astronomy MCP servers are Astro MCP\footnote{\url{https://github.com/SandyYuan/astro_mcp}}
+by S.~Yuan, which queries and cross-matches archives (astroquery services,
+DESI, JWST, HST, Gaia), and the SciX MCP server\footnote{\url{https://glama.ai/mcp/servers/adsabs/scix-mcp}},
+in beta, which searches the NASA ADS/SciX literature and exports citations
+and BibTeX. MCP supplies capability; Skills supply judgment.
+
+\section{Why Skills, and Not Just Docs?}
+
+Documentation describes a tool; it rarely captures the tacit know-how that
+experts use to solve the common problems that reach a help desk. A Skill is
+deliberate and can be evaluated, and it keeps the assistant on a tested
+procedure, yielding reproducible results with guardrails rather than an
+answer that only sounds right. Examples of Skills that would increase
+adoption of good practices include:
 
 \begin{itemize}
-\checklistitemize
-
-\item References must all use BibTeX entries in a .bib file. No use of \verb"\bibitem"! (Even though some older ASP templates have them.) (See References.)
-\item All references must be cited in the text, usually using \verb"\citet" or \verb"\citep".  Do not use \verb"\cite". (See References.)
-\item No LaTeX warnings. Particularly, no overfull hboxes or unresolved references. (See LaTeX warnings and errors.)
-\item No use of \verb"\usepackage" except for \verb"\usepackage{asp2023}". (See LaTeX packages and commands.)
-\item No use of \verb"\renewcommand" or \verb"\renewenvironment". (See LaTeX packages and commands.)
-\item Arguments to \verb"\citep" etc., should use ADS type references where possible, fall back on <author><year> or something suitably unique if not. (See References.)
-\item References in the text are all generated automatically (using \verb"\citep" etc), not put in explicitly as ordinary text that just looks like a generated reference. (See References.)
-\item Definitely no LaTeX errors. (See LaTeX warnings and errors.)
-\item Paper is the right length. References don't spill over into one more page. (See Length of Paper.)
-\item Paper has an abstract. (See Length of Paper.)
-\item References are to things that actually exist and can be expected to continue to exist. Not papers ``in preparation'' or URLs for blog items. (See References.)
-\item Graphics files have to be .eps encapsulated Postscript format. Yes they do! Sorry, but they do. (See Figures.)
-\item Name all the files properly:- figures are <paper>\_f<n>.eps, eg O1-3\_f1.eps. Paper names use dashes not periods, O1-3.tex not O1.3.tex. Posters now use the same naming convention as oral papers, e.g.\ X3-21. (See File names and Paper IDs.)
-\item Figure captions should make sense if the figure is printed in monochrome - because it will be! (See Figures.)
-\item Figures are legible at the size ADASS Proceedings volumes are printed, which is quite small. (See Figures.)
-\item Copyright forms signed and filled out - don't use electronic signatures. (See Miscellany.)
-\item Author lists follow the correct format: comma separated, with an `and' for the final author. (See Authors and Affiliations.)
-\item The first author of the paper must be the person who presented the paper at the conference. (See Authors and Affiliations.)
-\item No repetition of affiliations - list each organisation once, with multiple e-mail addresses if you really must. (See Authors and Affiliations.)
-\item Running heads should fit in the same horizontal space as the text does, not pushing the page numbers over to the right. (See LaTeX warnings and errors.)
-\item Run through a spelling checker. (I know that can be tricky with LaTeX.) (See Content and Typesetting.)
-\item Proofread, or have the text proofread, to check for proper English usage. In particular, note that ``allows to'' is not conventional English, and English uses articles (`a',`an',`the') in places where other languages, particularly Eastern European languages, don't have them. (See Content and Typesetting.)
+\item \textbf{Data reduction.} ``Reduce this folder of data to a wavelength-
+  and flux-calibrated spectrum,'' written by the instrument and pipeline
+  experts, encoding solutions to known challenges and producing output in a format compliant with
+  \texttt{specutils} and the IVOA SpectrumDM.
+\item \textbf{Sharing code.} ``Help me improve this code so other astronomers
+  can use it'': review against Astropy ecosystem standards, write
+  documentation and tests, add a license and \texttt{CITATION.cff}, and
+  archive a release on Zenodo.
+\item \textbf{Citing software.} ``List the software used in this analysis and
+  give me the citations'': read the imports and pinned versions, look up each
+  package's preferred citation, and output BibTeX and an acknowledgments
+  paragraph.
 \end{itemize}
 
-\section{Compiling}
-It is highly recommended that all figures be non-`eps' format, i.e., `png' or `jpg.'  For this case, compiling this article is done simply by using the command \texttt{pdflatex} at least twice on the command line from inside the same folder as the article LaTeX `.tex' file.  If there are references to `eps' image files, pdfLaTeX will not work, and the images should be converted to a non-`eps' type of image file format.
+\section{Building and Sharing Skills}
 
-\section{Text}
-Sometimes you just need to have different styles of fonts.  \emph{Sometimes you just need to have different styles of fonts.} \textbf{Sometimes you just need to have different styles of fonts.}
+The barrier to writing a Skill is low. Start from the questions you answer
+most often. Anthropic's \texttt{skill-creator} Skill, available in the \texttt{anthropics/skills} repository\footnote{\url{https://github.com/anthropics/skills}},
+interviews the author, drafts the \texttt{SKILL.md}, writes and runs
+evaluations with and without the Skill, reports pass rate, time, and token
+use against that baseline, and tunes the description so the Skill triggers
+when it should.
 
-Sometimes you just need to have different sizes of fonts.  {\small Sometimes you just need to have different sizes of fonts.} {\footnotesize Sometimes you just need to have different sizes of fonts.}  It would be very rare to require larger fonts within an ASP volume.
+Skills are only useful if people can find them. Orrery\footnote{\url{https://orrery.science}},
+built by B.~J.~Fulton (IPAC), is an open, curated catalog of AI tools for
+professional astronomy, searchable by mission, wavelength band, instrument,
+or data type, and itself readable by agents through a read-only MCP server.
+I encourage developers to contribute their Skills and servers and to
+volunteer as reviewers. Discussion of lessons learned, needed Skills, and
+strategies is happening in the \texttt{\#astro-skills-and-mcp-servers}
+channel of the ORCA Slack\footnote{\url{https://orca-astro.slack.com}}.
 
-Do \emph{not} reduce the size of the main text font to try to squeeze more content into the paper. It will be restored by the editors and the paper will be rejected as too long.
+My request to the community: make a Skill part of every software release,
+next to the documentation, tests, and tutorials.
 
-\section{Math}
-Sometimes authors include formulas inside the main text which should always be enclosed within \$ signs.  Look at the Pythagorean Formula $a^2 + b^2 = c^2$.
+\section{Astropy Project Update}
 
-Sometimes authors include formulas on their own lines.  This example uses the \verb"displaymath" environment which does not include an equation number.  To include an equation number, use the \verb"equation" environment.
-\begin{displaymath}
-c = \sqrt{a^2 + b^2} \qquad \textrm{Pythagorean Theorem}
-\end{displaymath}
+Astropy \citep{2013A&A...558A..33A,2018AJ....156..123A,2022ApJ...935..167A}
+v8.0 requires NumPy 2.0 and adds cosmology updates, CODATA 2022 as the
+default constants, table indices written to FITS, HDF5, and ECSV, new cache
+and configuration path discovery, and a fast low-rank Lomb--Scargle
+periodogram; 70 people contributed since v7.2, 37 of them for the first time.
+\texttt{specreduce} v1.8--v1.10 add uncertainty propagation, 2D tilt
+correction, 2D wavelength calibration, and improved optimal extraction, with
+v1.11 adding flux calibration to complete the long-slit toolchain.
+\texttt{specutils} 2.0--2.4 improve WCS and GWCS handling, allow the spectral
+axis to be any axis, add compound and velocity spectral regions and new
+readers, and rename \texttt{Spectrum1D} to \texttt{Spectrum}; lazy loading
+and IVOA SpectrumDM support are planned for 2027.
 
-\section{Lists}
-\label{ex_lists}
-There are a lot of ways to make lists including itemized lists with bullets, for which you use  (\verb"\begin{itemize}"), numbered lists (\verb"\begin{enumerate}"), and description lists (\verb"\begin{description}").  This is an example of an itemized list.
+The Project is funded through a five-year (2025--2029) NASA grant from the
+ROSES-24 Open-Source Tools, Frameworks, and Libraries program; its Cycle~6
+call includes \$198{,}000 (USD) for ``Innovation'' ideas. I welcome
+conversations with anyone who wants to contribute to Astropy but is running
+into obstacles.
 
-\subsection{Itemized Lists}
-Here is an itemized list:
-\begin{itemize}
-\item Item 1
-\item Item 2
-\end{itemize}
+\acknowledgements TODO: add funding acknowledgments.
 
+\bibliography{P306}
 
-\section{Table}
-Here is an example table that has three colums with various justification and row spacing.
-
-\begin{table}[!ht]
-\caption{Tables in \LaTeXe}
-\smallskip
-\begin{center}
-{\small
-\begin{tabular}{llc}  % l = left, c = centered
-\tableline
-\noalign{\smallskip}
-First Column & Second Column & Third Column:\\
-\noalign{\smallskip}
-\tableline
-\noalign{\smallskip}
-First Row, First Column & First Row, Second Column & First Row, Third Column \\
-Second Row, First Column & Second Row, Second Column & Second Row, Third Column \\
-Third Row, First Column & Third Row, Second Column & Third Row, Third Column \\
-\noalign{\smallskip}
-\tableline % Sometimes you just need a line between table rows
-\noalign{\smallskip}
-Fourth Row, First Column & ~ & Fourth Row, Third Column \\ % Sometimes you have empty cells
-\noalign{\smallskip} % Sometimes you just need space between table rows
-Fifth Row First Column & Fifth Row, Second Column & Fifth Row, Third Column\\ % No \\ if the last row
-\noalign{\smallskip}
-\tableline\
-\end{tabular}
-}
-\end{center}
-\end{table}
-\noindent These tables can get a little messy, but this format is the most common.
-
-\section{Images}
-For some figures, see Figures \ref{ex_fig1}- \ref{ex_fig3}.
-
-These figures have been converted to the `png' image format.  Notice
-that the references to the figures do not need to include the file
-extension and that the pdfLaTeX compiler recognizes the non-`eps'
-image files.
-
- 
-\articlefigure[width=0.65\textwidth]{example.jpg}{ex_fig1}{Welcome to 1365.  Size adjusted to be a little smaller than full.}
-% It is possible to reduce the size of a figure among other changes (see the instructions).  Here is an example:
-% \articlefigure[width=.5\textwidth]{example_image}{ex_fig1_reduced}{Welcome to 1953 a little smaller.}
-
-\articlefiguretwo{example}{example}{ex_fig2}{Now there are two of them.  \emph{Left:} An image from long ago.  \emph{Right:} The same exact thing.}
-% There is a figure command allowing for three figures:
-% \articlefigurethree{example.eps}{example.eps}{example.eps}{ex_fig1_triple}{Now there are three of them.}
-
-\articlefigurefour{example}{example}{example}{example}{ex_fig3}{Now four of them?}
-
-\clearpage % To force this stuff to happen by this point in the text, otherwise these will probably end up after the references.
-
-There are also the landscape versions \verb"\articlelandscapefigure" and \\
-\verb"\articlelandscapefiguretwo" which are further described in the instructions.
-
-\section{References}
-References must be provided in BibTeX format, in a .bib file, and should usually be referenced using \verb"\citet" or \verb"\citep". The file example.bib supplied with this template is taken from an ADASS 2015 paper, and includes references to previous ADASS proceedings 
-\citep[such as][]{1999ASPC..172..487P} and to papers in what was then the current 2015 proceedings (e.g.\ \citet{O11-4_adassxxv}). Note that the `TBD' entries that appear for papers in the current proceedings will be dealt with by the ADASS editors when the final volume is produced. The example .bib file has a large number of references unused by this template file; such unused references have been left in as an example, but should be removed before a paper is submitted.
-
-\section{Conference Photographs}
-
-At the end of this template you may find a commented line with the bookpartphoto where the editors could decided to add a conference photo,
-might there be enough room at the end of your paper. Leave this comment in, do not supply your own photos in this paper but contact the editors
-if you have some interesting shots.
-
-\acknowledgements The ASP would like to thank the dedicated researchers who are publishing with the ASP.  It will make things a lot easier if you keep this text on the same line as the \verb"\acknowledgements" command. Place it just before the bibliography. It's optional of course.
-
-
-\bibliography{P306}  % For BibTex
-
-% if we have space left, we might add a conference photograph here. Leave commented for now.
 % \bookpartphoto[width=1.0\textwidth]{foobar.eps}{FooBar Photo (Photo: Any Photographer)}
 
 \end{document}
