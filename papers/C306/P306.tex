@@ -47,12 +47,12 @@ currently accidental: it depends on what happened to be in its training
 data, which may be incomplete or out of date. The result is often an answer
 that is plausible but unchecked.
 
-This is also an opportunity. It has always been hard to get astronomers to
-do a little more work to follow best practices; it is easy to tell a machine
-to do things the better way and to take the extra steps that make a result
-reproducible and open. Skills give us a mechanism for getting astronomers to
-do the things we have been recommending for years: AI assistants plus Skills
-equals better science with less support work.
+This is also an opportunity. Skills give us a mechanism for encoding
+practices we have long recommended, so that an assistant follows them by
+default: pinning versions, recording units, citing software, and archiving
+code. An assistant that is told to take those steps takes them without the
+user having to learn each one, which should mean better science with less
+support work.
 
 \section{What Is a Skill?}
 
@@ -61,8 +61,8 @@ file called \texttt{SKILL.md}. The file begins with a short header giving the
 name and a description; the description determines when the assistant loads
 the Skill. The body is a procedure readable by both people and machines,
 including the points at which the assistant must stop and ask the human.
-Skills are an open format: the same folder can be used by Claude, by
-ChatGPT-style tools, and by other agents. A minimal example:
+Skills are an open format: the same folder can be used by Claude
+and by any other agent that reads the Agent Skills format. A minimal example:
 
 \begin{verbatim}
 parse-table/SKILL.md
@@ -115,8 +115,8 @@ and BibTeX. MCP supplies capability; Skills supply judgment.
 Documentation describes a tool; it rarely captures the tacit know-how that
 experts use to solve the common problems that reach a help desk. A Skill is
 deliberate and can be evaluated, and it keeps the assistant on a tested
-procedure, yielding reproducible results with guardrails rather than an
-answer that only sounds right. Examples of Skills that would increase
+procedure, yielding a reproducible procedure, with guardrails, rather than an
+answer that only sounds right. Examples of Skills that, if written, would increase
 adoption of good practices include:
 
 \begin{itemize}
@@ -134,6 +134,14 @@ adoption of good practices include:
   paragraph.
 \end{itemize}
 
+Skills are not a guarantee of correctness. An assistant can still misread a
+Skill or a dataset, and outputs vary between runs, so what a Skill makes
+reproducible is the procedure and its decision points, not every output.
+Because a Skill can include scripts and instructions that an agent follows,
+users should read a Skill before installing it, and curated catalogs with
+reviewers help. Skills also need versioning and maintenance alongside the
+software they describe.
+
 \section{Building and Sharing Skills}
 
 The barrier to writing a Skill is low. Start from the questions you answer
@@ -148,20 +156,21 @@ built by B.~J.~Fulton (IPAC), is an open, curated catalog of AI tools for
 professional astronomy, searchable by mission, wavelength band, instrument,
 or data type, and itself readable by agents through a read-only MCP server.
 I encourage developers to contribute their Skills and servers and to
-volunteer as reviewers. Discussion of lessons learned, needed Skills, and
+volunteer as reviewers (contact B.~J.~Fulton). Discussion of lessons learned, needed Skills, and
 strategies is happening in the \texttt{\#astro-skills-and-mcp-servers}
-channel of the ORCA Slack\footnote{\url{https://orca-astro.slack.com}}.
+channel of the ORCA Pro Slack\footnote{\url{https://orca-astro.slack.com}}.
 
 My request to the community: make a Skill part of every software release,
 next to the documentation, tests, and tutorials.
 
 \section{Astropy Project Update}
 
+As Chair of the Astropy Finance Committee, I report briefly on the Project.
 Astropy \citep{2013A&A...558A..33A,2018AJ....156..123A,2022ApJ...935..167A}
 v8.0 requires NumPy 2.0 and adds cosmology updates, CODATA 2022 as the
 default constants, table indices written to FITS, HDF5, and ECSV, new cache
 and configuration path discovery, and a fast low-rank Lomb--Scargle
-periodogram; 70 people contributed since v7.2, 37 of them for the first time.
+periodogram; 70 people contributed since v7.2, 37 of them for the first time\footnote{\url{https://docs.astropy.org/en/stable/whatsnew/8.0.html}}.
 \texttt{specreduce} v1.8--v1.10 add uncertainty propagation, 2D tilt
 correction, 2D wavelength calibration, and improved optimal extraction, with
 v1.11 adding flux calibration to complete the long-slit toolchain.
@@ -172,7 +181,7 @@ and IVOA SpectrumDM support are planned for 2027.
 
 The Project is funded through a five-year (2025--2029) NASA grant from the
 ROSES-24 Open-Source Tools, Frameworks, and Libraries program; its Cycle~6
-call includes \$198{,}000 (USD) for ``Innovation'' ideas. I welcome
+call includes \$198{,}000 (USD) for ``Innovation'' ideas\footnote{\url{https://github.com/astropy/astropy-project/blob/main/finance/proposal-calls/cycle6/cycle6.md}}. I welcome
 conversations with anyone who wants to contribute to Astropy but is running
 into obstacles.
 
