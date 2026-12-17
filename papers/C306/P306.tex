@@ -166,18 +166,25 @@ next to the documentation, tests, and tutorials.
 \section{Astropy Project Update}
 
 As Chair of the Astropy Finance Committee, I report briefly on the Project.
-Astropy \citep{2013A&A...558A..33A,2018AJ....156..123A,2022ApJ...935..167A}
-v8.0 requires NumPy 2.0 and adds cosmology updates, CODATA 2022 as the
-default constants, table indices written to FITS, HDF5, and ECSV, new cache
-and configuration path discovery, and a fast low-rank Lomb--Scargle
-periodogram; 70 people contributed since v7.2, 37 of them for the first time\footnote{\url{https://docs.astropy.org/en/stable/whatsnew/8.0.html}}.
-\texttt{specreduce} v1.8--v1.10 add uncertainty propagation, 2D tilt
-correction, 2D wavelength calibration, and improved optimal extraction, with
-v1.11 adding flux calibration to complete the long-slit toolchain.
-\texttt{specutils} 2.0--2.4 improve WCS and GWCS handling, allow the spectral
-axis to be any axis, add compound and velocity spectral regions and new
-readers, and rename \texttt{Spectrum1D} to \texttt{Spectrum}; lazy loading
-and IVOA SpectrumDM support are planned for 2027.
+Recent releases include:
+\begin{itemize}
+\item \textbf{Astropy core}
+  \citep{2013A&A...558A..33A,2018AJ....156..123A,2022ApJ...935..167A} v8.0
+  requires NumPy 2.0 and adds cosmology updates, CODATA 2022 as the default
+  constants, table indices written to FITS, HDF5, and ECSV, new cache and
+  configuration path discovery, and a fast low-rank Lomb--Scargle
+  periodogram. 70 people contributed since v7.2, 37 of them for the first
+  time\footnote{\url{https://docs.astropy.org/en/stable/whatsnew/8.0.html}}.
+\item \textbf{\texttt{specreduce}} v1.8--v1.10 add uncertainty propagation,
+  2D tilt correction, 2D wavelength calibration, and improved optimal
+  extraction; v1.11 adds flux calibration, completing the long-slit
+  toolchain.
+\item \textbf{\texttt{specutils}} 2.0--2.4 improve WCS and GWCS handling,
+  allow the spectral axis to be any axis, add compound and velocity spectral
+  regions and new readers, and rename \texttt{Spectrum1D} to
+  \texttt{Spectrum}. Lazy loading and IVOA SpectrumDM support are planned
+  for 2027.
+\end{itemize}
 
 The Project is funded through a five-year (2025--2029) NASA grant from the
 ROSES-24 Open-Source Tools, Frameworks, and Libraries program; its Cycle~6
